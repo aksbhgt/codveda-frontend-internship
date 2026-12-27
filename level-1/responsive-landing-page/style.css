@@ -1,0 +1,459 @@
+@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap");
+
+/* ---------- Base (phone first) ---------- */
+:root {
+    --cream: #f3ecdd;
+    --cream-light: #faf6ec;
+    --ink: #171512;
+    --ink-soft: #4d473e;
+    --orange: #a8481a;
+    --orange-light: #e08a55;
+    /* for text on ink */
+    --line: 1.5px solid var(--ink);
+    --heading: "Young Serif", Georgia, serif;
+    --body: "Work Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--orange);
+    color: var(--cream-light);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--heading);
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.container {
+    width: min(100% - 40px, 1120px);
+    margin-inline: auto;
+}
+
+section {
+    scroll-margin-top: 16px;
+}
+
+/* ---------- Navigation ---------- */
+.header {
+    border-bottom: var(--line);
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    padding: 14px 0;
+    font-family: var(--heading);
+    font-size: 1.5rem;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    order: 3;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    list-style: none;
+    border-top: 1px solid rgba(23, 21, 18, 0.25);
+}
+
+.nav-links a {
+    display: block;
+    padding: 11px 2px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.navbar .nav-button {
+    display: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    gap: 44px;
+    padding-block: 44px 56px;
+}
+
+.hero-tag,
+.section-heading p,
+.about>p:first-child {
+    color: var(--orange);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.hero h1 {
+    margin: 14px 0 18px;
+    font-size: clamp(2.6rem, 13vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero-description {
+    max-width: 44ch;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+}
+
+.hero-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.primary-button,
+.secondary-button,
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 10px 26px;
+    border: var(--line);
+    border-radius: 3px;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.primary-button {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--cream-light);
+}
+
+.primary-button:active {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.secondary-button:active,
+.nav-button:active {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+/* Course-book cover */
+.hero-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 300px;
+    margin: 0 10px 10px 0;
+    padding: 28px 24px 24px 36px;
+    background:
+        linear-gradient(var(--orange-light), var(--orange-light)) 16px 0 / 2px 100% no-repeat,
+        var(--ink);
+    color: var(--cream);
+    border-radius: 2px 8px 8px 2px;
+    box-shadow: 10px 10px 0 var(--orange);
+}
+
+.hero-card p {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+}
+
+.hero-card h2 {
+    margin-block: 36px;
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+}
+
+.hero-card span {
+    padding-top: 16px;
+    border-top: 1px solid rgba(243, 236, 221, 0.35);
+    color: var(--orange-light);
+    font-size: 0.95rem;
+}
+
+/* ---------- Features ---------- */
+.features {
+    padding-block: 52px;
+    border-top: var(--line);
+}
+
+.section-heading h2 {
+    max-width: 16ch;
+    margin-top: 10px;
+    font-size: clamp(2rem, 8vw, 3rem);
+}
+
+.feature-grid {
+    display: grid;
+    margin-top: 32px;
+    border-top: var(--line);
+}
+
+.feature-card {
+    padding-block: 24px;
+    border-bottom: var(--line);
+}
+
+.feature-card:last-child {
+    border-bottom: 0;
+}
+
+.feature-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.feature-card p {
+    max-width: 40ch;
+    color: var(--ink-soft);
+}
+
+/* ---------- About ---------- */
+.about {
+    padding-block: 52px 64px;
+    border-top: var(--line);
+}
+
+.about h2 {
+    max-width: 18ch;
+    margin: 14px 0 20px;
+    font-size: clamp(2rem, 8.5vw, 3.6rem);
+}
+
+.about>p:last-child {
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    padding-block: 48px calc(32px + env(safe-area-inset-bottom));
+    background: var(--ink);
+    color: var(--cream);
+    border-top: 6px solid var(--orange);
+}
+
+.footer h2 {
+    margin-bottom: 10px;
+    font-size: clamp(2.4rem, 12vw, 4.5rem);
+}
+
+.footer p:last-child {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(243, 236, 221, 0.25);
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+/* ---------- Large phones ---------- */
+@media (min-width: 480px) {
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 720px) {
+    .container {
+        width: min(100% - 64px, 1120px);
+    }
+
+    .navbar {
+        flex-wrap: nowrap;
+        gap: 24px;
+        min-height: 76px;
+    }
+
+    .nav-links {
+        order: 0;
+        justify-content: center;
+        gap: 30px;
+        width: auto;
+        border-top: 0;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: var(--line);
+    }
+
+    .feature-card {
+        padding: 28px 24px;
+        border-bottom: 0;
+        border-right: var(--line);
+    }
+
+    .feature-card:first-child {
+        padding-left: 0;
+    }
+
+    .feature-card:last-child {
+        padding-right: 0;
+        border-right: 0;
+    }
+}
+
+/* ---------- Laptop and up ---------- */
+@media (min-width: 960px) {
+    .navbar .nav-button {
+        display: inline-flex;
+        min-height: 44px;
+    }
+
+    .hero {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: center;
+        gap: 72px;
+        padding-block: 88px;
+    }
+
+    .hero-card {
+        min-height: 440px;
+        padding: 36px 36px 32px 48px;
+    }
+
+    .features,
+    .about {
+        padding-block: 88px;
+    }
+}
+
+/* Hover only on devices that have a mouse */
+@media (hover: hover) {
+    .nav-links a:hover {
+        color: var(--orange);
+    }
+
+    .primary-button:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+    }
+
+    .secondary-button:hover,
+    .nav-button:hover {
+        background: var(--ink);
+        color: var(--cream);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/* ---------- Sticky header ---------- */
+.header {
+    position: sticky;
+    top: -66px;
+    /* phone: logo scrolls away, menu stays */
+    z-index: 10;
+    background: var(--cream);
+}
+
+section {
+    scroll-margin-top: 56px;
+}
+
+@media (min-width: 720px) {
+    .header {
+        top: 0;
+    }
+
+    section {
+        scroll-margin-top: 80px;
+    }
+}
+
+#home {
+    scroll-margin-top: 200px;
+    /* "Home" goes to the very top */
+}
+
+/* ---------- Active navigation ---------- */
+.nav-links a[aria-current] {
+    color: var(--orange);
+    box-shadow: inset 0 -3px 0 var(--orange);
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (min-width: 720px) {
+    .feature-card:nth-child(2) {
+        transition-delay: 0.1s;
+    }
+
+    .feature-card:nth-child(3) {
+        transition-delay: 0.2s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
