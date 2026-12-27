@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap");
+
+:root {
+    --cream: #f3ecdd;
+    --cream-light: #faf6ec;
+    --navy: #16284a;
+    --navy-soft: #4a5672;
+    --coral: #f2765d; /* decoration only: too light for small text */
+    --coral-dark: #b4432f; /* readable on cream */
+    --error: #a3161a;
+    --success: #2f6b35;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 16px 12px 32px;
+    background: var(--navy);
+    color: var(--navy);
+    font-family: "Work Sans", system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.card {
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+    padding: 24px 18px;
+    background: var(--cream);
+    border-top: 6px solid var(--coral);
+    border-radius: 6px;
+}
+
+.brand,
+h1 {
+    font-family: "Young Serif", Georgia, serif;
+    font-weight: 400;
+}
+
+.brand {
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--navy);
+    font-size: 1.4rem;
+}
+
+.brand span {
+    color: var(--coral-dark);
+}
+
+h1 {
+    margin-top: 24px;
+    font-size: clamp(1.9rem, 8vw, 2.4rem);
+    line-height: 1.15;
+}
+
+.intro,
+.note {
+    color: var(--navy-soft);
+    font-size: 0.95rem;
+}
+
+.intro {
+    margin: 6px 0 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    background: var(--cream-light);
+    color: var(--navy);
+    font: inherit;
+    font-size: 1rem; /* below 16px, iPhones zoom in on focus */
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--coral-dark);
+    outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+    border: 2px solid var(--error);
+}
+
+input[aria-invalid="false"] {
+    border: 2px solid var(--success);
+}
+
+.field:focus-within label {
+    color: var(--coral-dark);
+}
+
+/* Reserved height stops the page jumping when a message appears */
+.message {
+    min-height: 2.9em;
+    padding: 4px 0 6px;
+    color: var(--navy-soft);
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.message.error {
+    color: var(--error);
+    font-weight: 500;
+}
+
+.message.success {
+    color: var(--success);
+}
+
+.password-box {
+    display: flex;
+    gap: 8px;
+}
+
+.password-box button {
+    min-width: 72px;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.rules {
+    margin-top: 8px;
+    list-style: none;
+    color: var(--navy-soft);
+    font-size: 0.875rem;
+}
+
+.rules li::before {
+    content: "○";
+    display: inline-block;
+    width: 1.5em;
+}
+
+.rules li.met {
+    color: var(--success);
+}
+
+.rules li.met::before {
+    content: "✓";
+}
+
+.submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 3px;
+    background: var(--navy);
+    color: var(--cream-light);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit:active {
+    background: var(--coral-dark);
+}
+
+#success-text {
+    margin: 14px 0 6px;
+    overflow-wrap: anywhere;
+}
+
+#success-view .submit {
+    margin-top: 24px;
+}
+
+@media (hover: hover) {
+    .submit:hover {
+        background: var(--coral-dark);
+    }
+}
+
+@media (min-width: 600px) {
+    body {
+        display: grid;
+        place-items: center;
+        padding: 40px;
+    }
+
+    .card {
+        padding: 36px;
+        box-shadow: 10px 10px 0 var(--coral);
+    }
+}
