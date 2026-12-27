@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext.jsx';
 import { initialProfile } from '../data/courses.js';
+import Reveal from '../components/Reveal.jsx';
 
 function validate(form) {
   const errors = {};
@@ -69,12 +70,12 @@ export default function Profile() {
 
   return (
     <>
-      <section className="page-heading" aria-labelledby="page-title">
+      <Reveal as="section" className="page-heading" aria-labelledby="page-title">
         <h1 id="page-title">Profile</h1>
         <p>There is no account or server. These details stay in this browser.</p>
-      </section>
+      </Reveal>
 
-      <form className="profile-form" onSubmit={handleSubmit} noValidate>
+      <Reveal as="form" className="profile-form" onSubmit={handleSubmit} noValidate amount={0.1}>
         <Field label="Full name" autoComplete="name" {...bind('name')} />
         <Field label="Email" type="email" autoComplete="email" {...bind('email')} />
         <Field label="Program" {...bind('program')} />
@@ -95,13 +96,13 @@ export default function Profile() {
           </button>
           <span className="meta">{dirty ? 'Unsaved changes are lost if you leave this page.' : 'All changes saved.'}</span>
         </div>
-      </form>
+      </Reveal>
 
-      <section className="reset" aria-labelledby="reset-title">
+      <Reveal as="section" className="reset" aria-labelledby="reset-title" amount={0.1}>
         <h2 id="reset-title">Demo data</h2>
         <p>Return courses, profile and activity to their starting values.</p>
         <button type="button" className="link-button" onClick={reset}>Reset demo data</button>
-      </section>
+      </Reveal>
     </>
   );
 }

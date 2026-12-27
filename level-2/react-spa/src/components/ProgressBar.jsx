@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 export default function ProgressBar({ value, label }) {
   return (
     <div className="progress">
@@ -9,7 +11,12 @@ export default function ProgressBar({ value, label }) {
         aria-valuemax={100}
         aria-valuenow={value}
       >
-        <div className="progress-fill" style={{ width: `${value}%` }} />
+        <motion.div
+          className="progress-fill"
+          initial={{ width: 0 }}
+          animate={{ width: `${value}%` }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+        />
       </div>
       <span className="progress-value num">{value}%</span>
     </div>

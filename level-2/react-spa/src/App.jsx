@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Sidebar from './components/Sidebar.jsx';
 import Navbar from './components/Navbar.jsx';
 import PageTransition from './components/PageTransition.jsx';
@@ -59,7 +59,20 @@ export default function App() {
         </div>
       </div>
       <div className="toast-region" role="status" aria-live="polite">
-        {notice && <p className="toast" key={notice.id}>{notice.message}</p>}
+        <AnimatePresence>
+          {notice && (
+            <motion.p
+              className="toast"
+              key={notice.id}
+              initial={{ opacity: 0, y: 12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
+              {notice.message}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

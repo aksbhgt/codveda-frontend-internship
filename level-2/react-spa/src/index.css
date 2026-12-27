@@ -58,6 +58,7 @@ main:focus { outline: none; }
   display: flex; align-items: center; gap: 0.75rem;
   padding: 0.65rem 0.75rem; text-decoration: none;
   border-left: 3px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 .sidebar a:hover { background: #2b2b28; }
 .sidebar a.active { border-left-color: var(--blue); background: #2b2b28; color: #fff; }
@@ -85,7 +86,8 @@ main { max-width: 1120px; padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 4rem; overflo
   border-radius: 2px 48px 2px 2px;
 }
 .hero p { max-width: 34rem; margin-top: 0.75rem; }
-.text-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.text-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; transition: gap 0.18s ease, color 0.18s ease; }
+.text-link:hover { gap: 0.6rem; }
 .page-heading { margin-bottom: 2rem; }
 .page-heading p { margin-top: 0.5rem; color: var(--muted); }
 
@@ -121,7 +123,7 @@ main { max-width: 1120px; padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 4rem; overflo
 
 .progress { display: flex; align-items: center; gap: 0.75rem; margin: 0.6rem 0 0.25rem; }
 .progress-track { flex: 1; height: 6px; background: var(--sand); }
-.progress-fill { height: 100%; background: var(--blue); transition: width 0.3s ease; }
+.progress-fill { height: 100%; background: var(--blue); }
 .progress-value { font-size: 0.85rem; min-width: 2.75rem; text-align: right; }
 
 /* Controls */
@@ -131,13 +133,16 @@ main { max-width: 1120px; padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 4rem; overflo
   border: 1px solid var(--charcoal); border-radius: 2px;
   background: var(--charcoal); color: var(--paper);
   font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
 }
 .button:hover:not(:disabled) { background: var(--blue-ink); border-color: var(--blue-ink); color: #fff; }
+.button:active:not(:disabled) { transform: translateY(1px); }
 .button-outline { background: transparent; color: var(--charcoal); }
 .button:disabled { opacity: 0.4; cursor: not-allowed; }
 .link-button {
   background: none; border: 0; padding: 0.4rem; min-height: 2.25rem;
   text-decoration: underline; color: var(--muted); cursor: pointer;
+  transition: color 0.18s ease;
 }
 .link-button:hover { color: var(--danger); }
 
@@ -146,7 +151,10 @@ main { max-width: 1120px; padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 4rem; overflo
 .segments button {
   min-height: 2.5rem; padding: 0.35rem 1rem; cursor: pointer;
   background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
 }
+.segments button:hover { border-color: var(--charcoal); }
+.segments button:active { transform: translateY(1px); }
 .segments button[aria-pressed='true'] { background: var(--charcoal); border-color: var(--charcoal); color: var(--paper); }
 .check { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; }
 .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--blue); }

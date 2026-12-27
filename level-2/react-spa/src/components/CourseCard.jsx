@@ -1,4 +1,5 @@
 import { Check, Plus } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext.jsx';
 import ProgressBar from './ProgressBar.jsx';
 
@@ -12,7 +13,7 @@ export default function CourseCard({ course, compact = false }) {
   const act = (type) => dispatch({ type, courseId: course.id });
 
   return (
-    <article className="course">
+    <motion.article className="course" whileHover={{ y: -2 }} transition={{ duration: 0.18, ease: 'easeOut' }}>
       <p className="course-code num">{course.code}</p>
 
       <div className="course-body">
@@ -33,15 +34,15 @@ export default function CourseCard({ course, compact = false }) {
 
       <div className="course-actions">
         {!isEnrolled && (
-          <button type="button" className="button" onClick={() => act('ENROLL')}>
+          <motion.button type="button" className="button" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => act('ENROLL')}>
             <Plus size={16} aria-hidden="true" /> Enroll
             <span className="sr-only"> in {course.title}</span>
-          </button>
+          </motion.button>
         )}
         {isEnrolled && !isFinished && (
-          <button type="button" className="button button-outline" onClick={() => act('COMPLETE_LESSON')}>
+          <motion.button type="button" className="button button-outline" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => act('COMPLETE_LESSON')}>
             Complete lesson<span className="sr-only"> in {course.title}</span>
-          </button>
+          </motion.button>
         )}
         {isFinished && (
           <p className="finished">
@@ -49,17 +50,19 @@ export default function CourseCard({ course, compact = false }) {
           </p>
         )}
         {isEnrolled && !compact && (
-          <button
+          <motion.button
             type="button"
             className="link-button"
+            whileHover={{ x: 2 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => {
               if (window.confirm(`Drop ${course.title}? Its progress will be lost.`)) act('DROP');
             }}
           >
             Drop<span className="sr-only"> {course.title}</span>
-          </button>
+          </motion.button>
         )}
       </div>
-    </article>
+    </motion.article>
   );
 }

@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext.jsx';
 import CourseCard from '../components/CourseCard.jsx';
+import Reveal, { fadeUp, stagger } from '../components/Reveal.jsx';
 import { categories, courses } from '../data/courses.js';
 
 export default function Courses() {
@@ -14,12 +16,12 @@ export default function Courses() {
 
   return (
     <>
-      <section className="page-heading" aria-labelledby="page-title">
+      <Reveal as="section" className="page-heading" aria-labelledby="page-title">
         <h1 id="page-title">Courses</h1>
         <p>A sample catalogue. Enroll, then mark lessons as you finish them.</p>
-      </section>
+      </Reveal>
 
-      <div className="filters">
+      <Reveal className="filters" amount={0.1}>
         <div role="group" aria-label="Filter by category" className="segments">
           {categories.map((item) => (
             <button
@@ -36,7 +38,7 @@ export default function Courses() {
           <input type="checkbox" checked={enrolledOnly} onChange={(e) => setFilters({ enrolledOnly: e.target.checked })} />
           Enrolled only
         </label>
-      </div>
+      </Reveal>
 
       <p className="meta" role="status">
         Showing {visible.length} of {courses.length} courses
@@ -44,13 +46,13 @@ export default function Courses() {
 
       <h2 className="sr-only">Course list</h2>
       {visible.length ? (
-        <ul className="course-list">
+        <motion.ul className="course-list" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.05 }}>
           {visible.map((course) => (
-            <li key={course.id}>
+            <motion.li key={course.id} variants={fadeUp}>
               <CourseCard course={course} />
-            </li>
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
       ) : (
         <div className="empty">
           <p>No enrolled courses match this filter.</p>

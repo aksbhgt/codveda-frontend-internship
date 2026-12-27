@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext.jsx';
 import CourseCard from '../components/CourseCard.jsx';
+import Reveal, { fadeUp, stagger } from '../components/Reveal.jsx';
 
 function timeAgo(timestamp) {
   const minutes = Math.floor((Date.now() - timestamp) / 60_000);
@@ -25,7 +27,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <section className="hero" aria-labelledby="page-title">
+      <Reveal as="section" className="hero" aria-labelledby="page-title">
         <h1 id="page-title">Welcome back, {profile.name.split(' ')[0]}.</h1>
         <p>
           {next
@@ -37,51 +39,58 @@ export default function Dashboard() {
         <Link to="/courses" className="text-link">
           Browse courses <ArrowRight size={16} aria-hidden="true" />
         </Link>
-      </section>
+      </Reveal>
 
-      <dl className="stats" aria-label="Summary">
+      <motion.dl
+        className="stats"
+        aria-label="Summary"
+        variants={stagger}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+      >
         {summary.map(([label, value]) => (
-          <div key={label}>
+          <motion.div key={label} variants={fadeUp}>
             <dt>{label}</dt>
             <dd className="num">{value}</dd>
-          </div>
+          </motion.div>
         ))}
-      </dl>
+      </motion.dl>
 
       <div className="dashboard-grid">
-        <section aria-labelledby="enrolled-title">
+        <Reveal as="section" aria-labelledby="enrolled-title" amount={0.1}>
           <h2 id="enrolled-title">Your courses</h2>
           {enrolled.length ? (
-            <ul className="course-list">
+            <motion.ul className="course-list" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
               {enrolled.map((course) => (
-                <li key={course.id}>
+                <motion.li key={course.id} variants={fadeUp}>
                   <CourseCard course={course} compact />
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           ) : (
             <div className="empty">
               <p>You are not enrolled in any course yet.</p>
               <Link to="/courses" className="button">Find a course</Link>
             </div>
           )}
-        </section>
+        </Reveal>
 
-        <section className="activity" aria-labelledby="activity-title">
+        <Reveal as="section" className="activity" aria-labelledby="activity-title" amount={0.1}>
           <h2 id="activity-title">Recent activity</h2>
           {activity.length ? (
-            <ol>
+            <motion.ol variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
               {activity.map((item) => (
-                <li key={item.id}>
+                <motion.li key={item.id} variants={fadeUp}>
                   <p>{item.text}</p>
                   <time dateTime={new Date(item.at).toISOString()}>{timeAgo(item.at)}</time>
-                </li>
+                </motion.li>
               ))}
-            </ol>
+            </motion.ol>
           ) : (
             <p>Nothing yet. Your actions will show up here.</p>
           )}
-        </section>
+        </Reveal>
       </div>
     </>
   );

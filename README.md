@@ -23,8 +23,8 @@ codveda-internship/
 │   ├── react-spa/                    # CampusFlow (React SPA)
 │   └── rest-api-integration/         # OpenShelf (Open Library API app)
 ├── level-3/
-│   ├── performance-optimization/     # Planned (not started)
-│   └── advanced-animations/          # Planned (not started)
+│   ├── performance-optimization/     # OpenShelf performance optimization docs
+│   └── advanced-animations/          # CampusFlow advanced animations docs
 └── documentation/
     ├── daily-progress.md
     ├── level-1.md
@@ -40,8 +40,8 @@ codveda-internship/
 | Level 1 | Task 2: Interactive Form | FormCraft | Completed |
 | Level 2 | Task 1: React Single Page Application | CampusFlow | Completed |
 | Level 2 | Task 2: REST API Integration | OpenShelf | Completed |
-| Level 3 | Task 1: Performance Optimization | — | Not started |
-| Level 3 | Task 2: Advanced Animations | — | Not started |
+| Level 3 | Task 1: Performance Optimization (OpenShelf) | `level-2/rest-api-integration/` | Implemented (local verification documented; uncommitted at audit time) |
+| Level 3 | Task 2: Advanced Animations (CampusFlow) | `level-2/react-spa/` | Implemented (local verification documented; uncommitted at audit time) |
 
 ## Level 1 Projects
 
@@ -194,21 +194,23 @@ npm run preview
 - If deploying from this monorepo-style repository, set the app folder (for example `level-2/rest-api-integration`) as the project root in Cloudflare Pages.
 - SPA routing: without a `404.html`, Cloudflare Pages serves `index.html` for unknown paths, so React Router links work (no `_redirects` file required for this case).
 
-## Level 3 Projects (Planned / Not Started)
+## Level 3 Projects (Implemented / Locally Verified)
 
-The Level 3 directories are created for organization, but no Level 3 implementation has been started.
+Level 3 implementation and task documentation are present in the repository working tree (uncommitted at audit time).
 
-### 1. Performance Optimization
+### 1. Performance Optimization (OpenShelf)
 
-**Location:** `level-3/performance-optimization/`
+**Source location:** `level-2/rest-api-integration/`  
+**Documentation:** `level-3/performance-optimization/`
 
-**Status:** Planned, not started. No implementation, build, or testing has been performed.
+**Status:** Implemented and locally verified (see Level 3 docs). Lighthouse local lab results (2026-12-27) showed mobile LCP 7.0s -> 2.0s, TBT 260ms -> 70ms, CLS 0 retained, Speed Index 3.0s -> 1.3s (baseline supplied by user; post-run measured locally). Production build passed; Playwright smoke checks passed.
 
-### 2. Advanced Animations
+### 2. Advanced Animations (CampusFlow)
 
-**Location:** `level-3/advanced-animations/`
+**Source location:** `level-2/react-spa/`  
+**Documentation:** `level-3/advanced-animations/`
 
-**Status:** Planned, not started. No implementation, build, or testing has been performed.
+**Status:** Implemented and locally verified (see Level 3 docs). Production build passed; 14/14 Playwright smoke tests passed including reduced-motion verification.
 
 ## Deployment Information
 

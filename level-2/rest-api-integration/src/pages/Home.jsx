@@ -12,7 +12,7 @@ import SearchResults from './SearchResults.jsx';
 const FEATURED_SUBJECT = 'classic literature';
 
 function Featured() {
-  const { status, data, error, retry } = useFetch('featured', (signal) => searchBySubject(FEATURED_SUBJECT, signal));
+  const { status, data, error, retry } = useFetch('featured', (signal) => searchBySubject(FEATURED_SUBJECT, signal, 12));
   // Prefer books with covers for the showcase.
   const books = data ? data.books.filter((book) => book.coverId).slice(0, 5) : [];
 

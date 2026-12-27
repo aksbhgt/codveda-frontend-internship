@@ -41,7 +41,7 @@ export default function BookDetails() {
 
       {status === 'success' && (
         <article className="details">
-          <Cover coverId={book.coverId} title={book.title} size="L" />
+          <Cover coverId={book.coverId} title={book.title} size="L" priority />
           <div>
             <h1>{book.title}</h1>
             <p className="details-authors">{book.authors.join(', ') || 'Unknown author'}</p>
